@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Digitale - Beda Yapo Nabil Junior</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #ec4899;
+            --bg-dark: #0f172a;
+            --snapchat: #FFFC00;
+            --facebook: #1877F2;
+            --instagram: #E4405F;
+            --tiktok: #000000;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            color: white;
+        }
+
+        /* --- ARRIÈRE-PLAN DYNAMIQUE --- */
+        .bg-blobs {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: move 25s infinite alternate;
+        }
+
+        .blob-2 { right: -10%; bottom: -10%; background: var(--secondary); animation-delay: -7s; }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(10%, 10%) rotate(360deg); }
+        }
+
+        /* --- CARTE --- */
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 35px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-container {
+            position: relative;
+            width: 130px; height: 130px;
+            margin: 0 auto 15px;
+            cursor: pointer;
+        }
+
+        .profile-container::after {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            z-index: -1;
+            animation: spin 6s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .profile-img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-dark);
+            background: #222; /* Placeholder avant chargement */
+        }
+
+        .qr-badge {
+            position: absolute;
+            bottom: 5px; right: 5px;
+            background: white;
+            color: black;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            border: 2px solid var(--bg-dark);
+        }
+
+        h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 5px; }
+        .job-title { color: #94a3b8; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 25px; line-height: 1.4; }
+
+        /* --- RÉSEAUX SOCIAUX --- */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .social-icon {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 1.2rem;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .social-icon:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.1); }
+
+        /* Couleurs spécifiques au survol désactivées pour cohérence design "glass" */
+
+        /* --- BOUTONS PRINCIPAUX --- */
+        .btn-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: white;
+            color: var(--bg-dark);
+            padding: 14px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            margin-bottom: 12px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-main:hover { opacity: 0.9; transform: scale(1.02); }
+
+        .btn-vcf {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        /* --- GRILLE DE CONTACT SECONDAIRE --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-secondary {
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+        /* --- COPYRIGHT --- */
+        .copyright {
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.3);
+            line-height: 1.4;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: justify;
+        }
+
+        /* --- MODAL QR CODE --- */
+        #qrModal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 25px;
+            text-align: center;
+            width: 280px;
+            color: black;
+            transform: scale(0.8);
+            animation: modalIn 0.3s forwards;
+        }
+
+        @keyframes modalIn { to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blobs">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="card">
+        <div class="profile-container" onclick="toggleQR()">
+            <img src="Nabil.jpg" class="profile-img" alt="Beda Yapo Nabil Junior">
+            <div class="qr-badge"><i class="fa-solid fa-qrcode"></i></div>
+        </div>
+
+        <h2>Beda Yapo Nabil Junior</h2>
+        <div class="job-title">Développeur Web & <br>Arduino Système</div>
+
+        <div class="social-grid">
+            <a href="https://www.snapchat.com/add/b_yaponabil2020?share_id=UCULxPlDcxA&locale=fr-FR" target="_blank" class="social-icon"><i class="fa-brands fa-snapchat"></i></a>
+            <a href="https://www.facebook.com/share/1EW48uDrYZ/" target="_blank" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/yaponabil?igsh=bHVtNmg3MmhjcGZh" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@nabil_yapo?_r=1&_t=ZS-94aR2QgZAVZ" target="_blank" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+
+        <button onclick="downloadVCF()" class="btn-main btn-vcf">
+            <i class="fa-solid fa-user-plus"></i>
+            Enregistrer le contact
+        </button>
+
+        <a href="https://wa.me/qr/XQBZGZNSBHQHA1" target="_blank" class="btn-main">
+            <i class="fa-brands fa-whatsapp"></i>
+            Message WhatsApp
+        </a>
+
+        <div class="contact-grid">
+            <a href="tel:+2250546909136" class="btn-secondary">
+                <i class="fa-solid fa-phone"></i> Appeler
+            </a>
+            <a href="mailto:Nabilyapo4@gmail.com" class="btn-secondary">
+                <i class="fa-solid fa-envelope"></i> Email
+            </a>
+        </div>
+
+        <div class="copyright">
+            © 2026 Nabil Technologie – Tous droits réservés.<br>
+            Le contenu, les images, les textes, les concepts et les technologies présentés sont la propriété exclusive de Nabil Technologie et sont protégés par les lois sur le droit d’auteur.
+        </div>
+    </div>
+
+    <div id="qrModal" onclick="toggleQR()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 style="margin-bottom: 15px; font-weight: 800;">Scanner ma carte</h3>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 20px;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/qr/XQBZGZNSBHQHA1" alt="QR Code Nabil Technology" style="width: 100%; display: block;">
+            </div>
+            <p style="font-size: 0.75rem; margin-top: 15px; color: #666;">Cliquez n'importe où pour fermer</p>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour afficher/masquer le QR Code
+        function toggleQR() {
+            const modal = document.getElementById('qrModal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        // Fonction pour générer et télécharger le fichier de contact (VCF)
+        function downloadVCF() {
+            const vcard = "BEGIN:VCARD\n" +
+                          "VERSION:3.0\n" +
+                          "FN:Beda Yapo Nabil Junior\n" +
+                          "ORG:Nabil Technologie;Développeur Web & Arduino\n" +
+                          "TEL;TYPE=CELL:+2250546909136\n" +
+                          "EMAIL:Nabilyapo4@gmail.com\n" +
+                          "URL:https://www.tiktok.com/@nabil_yapo\n" +
+                          "END:VCARD";
+            
+            const blob = new Blob([vcard], { type: "text/vcard" });
+            const url = window.URL.createObjectURL(blob);
+            const newLink = document.createElement('a');
+            newLink.download = "Nabil_Junior_Contact.vcf";
+            newLink.href = url;
+            newLink.click();
+        }
+    </script>
+
+</body>
+</html>
